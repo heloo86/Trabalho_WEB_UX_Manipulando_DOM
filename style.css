@@ -1,0 +1,186 @@
+/* Página */
+body {
+  background: #ffe4ef;
+  color: #6b2c4a;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+}
+
+.cartao {
+  background: white;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px;
+  border: 1px solid #f9a8d4;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px #f9c2da;
+}
+
+.titulo-pagina {
+  color: #db2777;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.dono {
+  color: #c06a93;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.rodape {
+  color: #c06a93;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* Formulário */
+.formulario {
+  display: flex;
+  gap: 8px;
+}
+
+.campo {
+  padding: 8px;
+  border: 2px solid #f9a8d4;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #6b2c4a;
+}
+
+.botao-adicionar {
+  background: #ec4899;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botao-adicionar:hover {
+  background: #db2777;
+}
+
+/* Avisos e contador */
+.aviso {
+  background: #fff0f6;
+  color: #be185d;
+  padding: 8px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.contador {
+  font-weight: bold;
+  color: #db2777;
+  margin-top: 12px;
+}
+
+/* Lista */
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.tarefa {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #fbcfe8;
+  border-radius: 12px;
+  background: #fff7fb;
+}
+
+.titulo {
+  flex: 1;
+}
+
+.etiqueta {
+  background: #fce7f3;
+  color: #9d174d;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+/* Prioridades */
+.prioridade-baixa {
+  border-left: 8px solid #86d9b4;
+  background: #f0fbf6;
+}
+
+.prioridade-media {
+  border-left: 8px solid #fcc47a;
+  background: #fff8ee;
+}
+
+.prioridade-alta {
+  border-left: 8px solid #f472b6;
+  background: #fff0f7;
+}
+
+/* Concluída e botões */
+.concluida {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.botao-concluir {
+  background: #ddd6fe;
+  color: #5b21b6;
+  border: none;
+  border-radius: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.botao-apagar {
+  background: #fbcfe8;
+  color: #9d174d;
+  border: none;
+  border-radius: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.vazio {
+  color: #c06a93;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Enfeites */
+.titulo-pagina::before {
+  content: "🌸 ";
+}
+
+.titulo-pagina::after {
+  content: " 🌸";
+}
+
+.prioridade-baixa .etiqueta {
+  background: #d1f5e4;
+  color: #1f7a52;
+}
+
+.prioridade-media .etiqueta {
+  background: #ffe8c7;
+  color: #9a5a00;
+}
+
+.prioridade-alta .etiqueta {
+  background: #fbcfe8;
+  color: #9d174d;
+}
+
+/* esconde aviso e contador vazios */
+.aviso:empty,
+.contador:empty {
+  display: none;
+}

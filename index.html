@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarefas do Grupo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="cartao">
+    <h1 class="titulo-pagina">Tarefas do Grupo</h1>
+
+    <!-- nome do grupo (vem do script) -->
+    <p id="dono" class="dono"></p>
+
+    <!-- formulário -->
+    <form id="form-tarefa" class="formulario">
+      <input
+        id="campo-titulo"
+        class="campo"
+        type="text"
+        placeholder="O que o grupo precisa fazer?"
+        autocomplete="off"
+      >
+
+      <select id="campo-prioridade" class="campo">
+        <option value="baixa">Baixa</option>
+        <option value="media" selected>Média</option>
+        <option value="alta">Alta</option>
+      </select>
+
+      <button type="submit" class="botao-adicionar">Adicionar</button>
+    </form>
+
+    <!-- avisos -->
+    <p id="aviso" class="aviso"></p>
+
+    <!-- contador -->
+    <p id="contador" class="contador"></p>
+
+    <!-- lista de tarefas -->
+    <ul id="lista-tarefas" class="lista"></ul>
+
+  </main>
+
+  <!-- integrantes -->
+  <footer class="rodape">Feito por: Heloísa Almeida, Naira Simões e Maria Clara Medina</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
