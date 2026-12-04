@@ -114,6 +114,12 @@ function desenharTarefas(tarefas) {
     const item = document.createElement("li");
     item.className = "tarefa prioridade-" + tarefa.prioridade;
 
+    const botaoConcluir = document.createElement("button");
+    botaoConcluir.type = "button";
+    botaoConcluir.className = "botao-concluir";
+    botaoConcluir.setAttribute("aria-label", "Concluir tarefa");
+    item.appendChild(botaoConcluir);
+
     const titulo = document.createElement("span");
     titulo.className = "titulo";
     titulo.textContent = tarefa.titulo;
@@ -126,12 +132,13 @@ function desenharTarefas(tarefas) {
 
     if (tarefa.status === "concluida") {
       item.classList.add("concluida");
+      botaoConcluir.disabled = true;
     } else {
-      const botaoConcluir = document.createElement("button");
-      botaoConcluir.className = "botao-concluir";
-      botaoConcluir.textContent = "Concluir";
-      botaoConcluir.addEventListener("click", () => concluirTarefa(tarefa.id));
-      item.appendChild(botaoConcluir);
+      botaoConcluir.addEventListener("click", () => {
+        item.classList.add("concluida"); // fica rosa na hora
+        botaoConcluir.disabled = true;
+        concluirTarefa(tarefa.id);
+      });
     }
 
     const botaoApagar = document.createElement("button");
