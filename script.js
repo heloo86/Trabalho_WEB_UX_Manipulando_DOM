@@ -33,6 +33,16 @@ async function concluirTarefa(id) {
   await carregarLista();
 }
 
+// toggle: conclui ou desconclui a tarefa
+async function alternarTarefa(tarefa) {
+  if (tarefa.status === "concluida") {
+    await mudarStatus(tarefa.id, "a_fazer");
+    await carregarLista();
+  } else {
+    await concluirTarefa(tarefa.id);
+  }
+}
+
 // Missão 5: apaga a tarefa
 async function removerTarefa(id) {
   await apagarTarefa(id);
@@ -114,12 +124,6 @@ function desenharTarefas(tarefas) {
     const item = document.createElement("li");
     item.className = "tarefa prioridade-" + tarefa.prioridade;
 
-    const botaoConcluir = document.createElement("button");
-    botaoConcluir.type = "button";
-    botaoConcluir.className = "botao-concluir";
-    botaoConcluir.setAttribute("aria-label", "Concluir tarefa");
-    item.appendChild(botaoConcluir);
-
     const titulo = document.createElement("span");
     titulo.className = "titulo";
     titulo.textContent = tarefa.titulo;
@@ -132,14 +136,13 @@ function desenharTarefas(tarefas) {
 
     if (tarefa.status === "concluida") {
       item.classList.add("concluida");
-      botaoConcluir.disabled = true;
-    } else {
-      botaoConcluir.addEventListener("click", () => {
-        item.classList.add("concluida"); // fica rosa na hora
-        botaoConcluir.disabled = true;
-        concluirTarefa(tarefa.id);
-      });
     }
+
+    const botaoConcluir = document.createElement("button");
+    botaoConcluir.className = "botao-concluir";
+    botaoConcluir.setAttribute("aria-label", "Concluir ou desconcluir tarefa");
+    botaoConcluir.addEventListener("click", () => alternarTarefa(tarefa));
+    item.appendChild(botaoConcluir);
 
     const botaoApagar = document.createElement("button");
     botaoApagar.className = "botao-apagar";

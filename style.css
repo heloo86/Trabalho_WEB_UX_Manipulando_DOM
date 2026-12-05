@@ -143,11 +143,14 @@ body {
   opacity: 0.5;
 }
 
+/* bolinha na frente do título */
 .botao-concluir {
+  order: -1;
   width: 22px;
   height: 22px;
   flex-shrink: 0;
   padding: 0;
+  font-size: 0;
   background: transparent;
   border: 1px solid #db2777;
   border-radius: 50%;
@@ -157,8 +160,8 @@ body {
 .concluida .botao-concluir {
   background: #ec4899;
   border-color: #ec4899;
-  cursor: default;
 }
+
 .botao-apagar {
   background: #fbcfe8;
   color: #9d174d;
